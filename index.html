@@ -261,6 +261,59 @@
   }
   .brand-card.zenforge .go{color:var(--ember);}
   .brand-card.testaapp .go{color:#1a9c4a;}
+  .brand-card .more{
+    display:inline-block; margin-top:10px; font-size:0.85rem; font-weight:700; color:#8a7d84; text-decoration:underline;
+  }
+
+  /* ZENFORGE DETALHE */
+  .zf-detail{background:var(--plum); color:var(--cream);}
+  .zf-detail .section-head p{color:rgba(251,243,234,0.78);}
+  .zf-detail .section-head .kicker{color:var(--gold);}
+
+  .zf-banner{max-width:820px; margin:0 auto 56px; border-radius:16px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.4);}
+  .zf-banner img{width:100%; display:block;}
+
+  .zf-pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:64px;}
+  @media (max-width:800px){ .zf-pillars{grid-template-columns:1fr;} }
+  .zf-pillar{background:var(--plum-2); border-radius:16px; padding:30px 26px; border:1px solid rgba(255,255,255,0.08);}
+  .zf-icon{
+    width:44px; height:44px; border-radius:10px; background:var(--ember); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1rem; margin-bottom:16px;
+  }
+  .zf-pillar h3{font-size:1.1rem; margin-bottom:10px;}
+  .zf-pillar p{color:rgba(251,243,234,0.75); font-size:0.95rem;}
+
+  .zf-forge-title{font-size:1.4rem; text-align:center; margin-bottom:36px;}
+  .zf-forge-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:24px;}
+  @media (max-width:860px){ .zf-forge-grid{grid-template-columns:1fr;} }
+  .zf-forge-item{background:var(--plum-2); border-radius:16px; padding:30px; border:1px solid rgba(255,255,255,0.08);}
+  .zf-forge-item h4{font-size:1.1rem; margin-bottom:10px; color:var(--gold);}
+  .zf-forge-item p{color:rgba(251,243,234,0.78); font-size:0.95rem; margin-bottom:14px;}
+  .zf-forge-item ul{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .zf-forge-item li{
+    font-size:0.88rem; color:rgba(251,243,234,0.85); padding-left:18px; position:relative;
+  }
+  .zf-forge-item li::before{
+    content:"›"; position:absolute; left:0; color:var(--ember); font-weight:900;
+  }
+
+  /* TESTAAPP DETALHE */
+  .ta-detail{background:var(--cream);}
+  .ta-layout{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-bottom:64px;}
+  @media (max-width:860px){ .ta-layout{grid-template-columns:1fr;} }
+  .ta-media img{border-radius:16px; box-shadow:0 24px 50px rgba(30,20,32,0.15); border:1px solid rgba(30,20,32,0.06);}
+  .ta-text p{color:#5b4f56; margin-bottom:16px;}
+  .ta-text p:last-child{margin-bottom:0;}
+
+  .ta-benefits{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+  @media (max-width:760px){ .ta-benefits{grid-template-columns:1fr;} }
+  .ta-benefit{background:var(--stone); border-radius:16px; padding:32px; border:1px solid rgba(30,20,32,0.06);}
+  .ta-benefit-tag{
+    display:inline-block; font-size:0.75rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;
+    color:#1a9c4a; background:rgba(26,156,74,0.1); padding:6px 12px; border-radius:999px; margin-bottom:16px;
+  }
+  .ta-benefit p{color:#5b4f56; font-size:0.95rem; margin-bottom:12px;}
+  .ta-benefit p:last-child{margin-bottom:0;}
 
   /* CONTACT / CTA */
   .cta-section{
@@ -433,12 +486,110 @@
         <span class="logo-chip"><img class="logo" src="assets/logo/zenforge-lockup.webp" width="941" height="629" loading="lazy" alt="ZenForge"></span>
         <p>Criação de sites e aplicativos com Inteligência Artificial. Da ideia ao produto funcionando, em dias ou semanas.</p>
         <a class="go" href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">zenforge.grupodiggo.com.br &rarr;</a>
+        <br><a class="more" href="#zenforge-detalhe">Ver detalhes</a>
       </div>
       <div class="brand-card testaapp">
         <img class="logo" src="assets/logo/testaapp-wordmark.webp" width="965" height="228" loading="lazy" alt="TestaApp">
         <p>Plataforma de testes reais para apps antes do lançamento na loja, com testadores de todo o Brasil.</p>
         <a class="go" href="https://testaapp.live" target="_blank" rel="noopener">testaapp.live &rarr;</a>
+        <br><a class="more" href="#testaapp-detalhe">Ver detalhes</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="zf-detail" id="zenforge-detalhe">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">ZenForge em detalhes</span>
+      <h2>O que sai da forja do ZenForge</h2>
+      <p>Nosso time reúne especialistas em inteligência artificial e engenheiros de prompt — profissionais que sabem extrair o máximo de cada ferramenta de IA disponível. Isso muda a equação de um desenvolvimento tradicional: entregamos mais qualidade, por um custo bem menor, em uma fração do tempo.</p>
+    </div>
+
+    <div class="zf-banner">
+      <img src="assets/photo/zenforge-banner.webp" width="827" height="480" loading="lazy" alt="ZenForge — apps e sites forjados com Inteligência Artificial">
+    </div>
+
+    <div class="zf-pillars">
+      <div class="zf-pillar">
+        <div class="zf-icon">R$</div>
+        <h3>Preço acessível</h3>
+        <p>Sem as camadas de custo de uma equipe tradicional grande. Você paga pelo resultado entregue, não pela estrutura por trás dele.</p>
+      </div>
+      <div class="zf-pillar">
+        <div class="zf-icon">&lt;/&gt;</div>
+        <h3>Entrega rápida</h3>
+        <p>Da ideia ao produto no ar em dias, não meses. A IA acelera a construção, e nossos especialistas garantem que sai certo.</p>
+      </div>
+      <div class="zf-pillar">
+        <div class="zf-icon">AI</div>
+        <h3>Especialistas de verdade</h3>
+        <p>Gente que vive de engenharia de prompt e IA aplicada no dia a dia — não generalistas testando ferramenta nova pela primeira vez.</p>
+      </div>
+    </div>
+
+    <h3 class="zf-forge-title">O que sai da forja do ZenForge</h3>
+    <div class="zf-forge-grid">
+      <div class="zf-forge-item">
+        <h4>Apps sob medida</h4>
+        <p>Aplicativos completos pro seu negócio — do primeiro rascunho até a publicação nas lojas, com toda a base técnica coberta.</p>
+        <ul>
+          <li>App para clientes: vendas, agendamento, fidelidade</li>
+          <li>Sistema interno pra sua equipe operar no dia a dia</li>
+          <li>Backend, banco de dados e login incluídos</li>
+          <li>Publicação na Play Store e na App Store</li>
+        </ul>
+      </div>
+      <div class="zf-forge-item">
+        <h4>Sites</h4>
+        <p>Sites institucionais e páginas de venda no ar em poucos dias, com domínio próprio e otimizados pra conversão.</p>
+      </div>
+      <div class="zf-forge-item">
+        <h4>Integrações</h4>
+        <p>Chatbots, automações e assistentes internos que tiram tarefa repetitiva de cima da sua equipe.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;">
+      <a class="btn btn-primary" href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">Conhecer a ZenForge</a>
+    </div>
+  </div>
+</section>
+
+<section class="ta-detail" id="testaapp-detalhe">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">TestaApp em detalhes</span>
+      <h2>O que é o TestaApp</h2>
+      <p>O TestaApp conecta duas pontas: desenvolvedores que precisam de testadores reais pra publicar um aplicativo Android na Google Play — exigência do Google no Teste Fechado — e testadores que usam esses apps por alguns dias e recebem uma recompensa em dinheiro por isso.</p>
+    </div>
+
+    <div class="ta-layout">
+      <div class="ta-media">
+        <img src="assets/photo/testaapp-mockup.webp" width="1912" height="1080" loading="lazy" alt="Telas do TestaApp em uso, mostrando o catálogo de apps para teste">
+      </div>
+      <div class="ta-text">
+        <p>A Google exige que todo app novo passe por um período de teste fechado de no mínimo 14 dias consecutivos, com no mínimo 12 pessoas usando de verdade, antes de liberar a publicação em produção.</p>
+        <p>O TestaApp existe pra resolver esse problema dos dois lados ao mesmo tempo: o desenvolvedor anuncia quantos testadores precisa e quanto paga por cada um — a partir de R$ 3,00 — e encontra testadores reais rapidamente. O testador ganha dinheiro fazendo algo simples: instalar um app e usar alguns minutos por dia, indicando falhas e dando feedback de melhorias. Sem complicações burocráticas.</p>
+      </div>
+    </div>
+
+    <div class="ta-benefits">
+      <div class="ta-benefit">
+        <span class="ta-benefit-tag">Benefício — testador</span>
+        <p>Renda extra sem precisar de experiência nenhuma, sem precisar pagar nada pra entrar, sem risco de cair em golpes.</p>
+        <p>É só instalar o app e usar alguns minutos por dia durante o ciclo, sugerindo mudanças e melhorias, e receber o pagamento em Pix no final de cada teste.</p>
+        <p>É home office de verdade.</p>
+      </div>
+      <div class="ta-benefit">
+        <span class="ta-benefit-tag">Benefício — desenvolvedor</span>
+        <p>Resolve a exigência do Teste Fechado da Google por testadores reais, sem precisar recrutar ninguém por conta própria, recebendo feedbacks que melhoram o app na ponta final.</p>
+        <p>A plataforma já tem centenas de testadores disponíveis e o teste começa no mesmo dia — sem enrolação, sem pedir pra família ou amigos, sem bots e sem risco de banimento.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;">
+      <a class="btn btn-primary" href="https://testaapp.live" target="_blank" rel="noopener">Conhecer o TestaApp</a>
     </div>
   </div>
 </section>
