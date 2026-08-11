@@ -103,14 +103,20 @@
   .btn-ghost:hover{border-color:var(--cream);}
 
   .hero-photo{position:relative;}
-  .hero-photo img{border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.08);}
-  .hero-photo .badge{
-    position:absolute; bottom:-18px; left:-18px; background:var(--cream); color:var(--plum);
-    padding:14px 18px; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,0.3);
-    font-size:0.85rem; font-weight:700; display:flex; align-items:center; gap:10px;
+  .hero-photo img{border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.08); display:block;}
+  .hero-photo .founder-caption{
+    position:absolute; left:0; right:0; bottom:0; border-radius:0 0 16px 16px;
+    background:linear-gradient(0deg, rgba(10,6,12,0.92) 0%, rgba(10,6,12,0.75) 55%, rgba(10,6,12,0) 100%);
+    padding:38px 24px 18px; display:flex; flex-direction:column; gap:4px;
   }
-  .hero-photo .badge span.dot{width:9px; height:9px; border-radius:50%; background:#2ecc71; display:inline-block; box-shadow:0 0 0 4px rgba(46,204,113,0.25);}
-  @media (max-width:900px){ .hero-photo .badge{position:static; margin-top:16px; display:inline-flex;} }
+  .founder-caption .fc-name{
+    font-family:Georgia,"Times New Roman",serif; font-size:1.05rem; letter-spacing:0.04em;
+    color:var(--cream); font-style:italic;
+  }
+  .founder-caption .fc-role{
+    font-size:0.68rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold);
+  }
+  .founder-caption .fc-rule{width:34px; height:1px; background:var(--gold); opacity:0.6; margin:4px 0 2px;}
 
   /* SECTION generic */
   section{padding:88px 0;}
@@ -181,7 +187,7 @@
   .js-link:hover{text-decoration:underline;}
 
   .video-block{
-    max-width:900px; margin:0 auto 72px; border-radius:16px; overflow:hidden;
+    max-width:600px; margin:0 auto 72px; border-radius:16px; overflow:hidden;
     box-shadow:0 30px 70px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1);
   }
   .video-block video{width:100%; display:block; background:#000;}
@@ -193,6 +199,10 @@
 
   /* MARCAS */
   .brands{background:var(--stone);}
+  .pyramid-visual{max-width:820px; margin:0 auto 56px;}
+  .pyramid-visual img{
+    width:100%; border-radius:18px; box-shadow:0 24px 50px rgba(30,20,32,0.18); border:1px solid rgba(30,20,32,0.08);
+  }
   .brand-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
   @media (max-width:760px){ .brand-cards{grid-template-columns:1fr;} }
   .brand-card{
@@ -201,6 +211,10 @@
   }
   .brand-card:hover{transform:translateY(-4px); box-shadow:0 20px 40px rgba(30,20,32,0.1);}
   .brand-card img.logo{height:44px; width:auto; margin-bottom:22px;}
+  .brand-card .logo-chip{
+    display:inline-block; background:var(--plum-2); border-radius:10px; padding:14px 20px; margin-bottom:22px;
+  }
+  .brand-card .logo-chip img.logo{height:52px; margin-bottom:0;}
   .brand-card p{color:#5b4f56; margin-bottom:22px;}
   .brand-card .go{
     font-weight:800; font-size:0.92rem; display:inline-flex; align-items:center; gap:6px;
@@ -268,7 +282,11 @@
     </div>
     <div class="hero-photo">
       <img src="assets/photo/founder-office.png" alt="Diogo B. Lima, fundador do Grupo Diggo, em seu escritório">
-      <div class="badge"><span class="dot"></span> Grupo Diggo — todas as marcas, uma só empresa</div>
+      <div class="founder-caption">
+        <span class="fc-rule"></span>
+        <span class="fc-name">Diogo B. Lima</span>
+        <span class="fc-role">Founder &amp; CEO, Grupo Diggo</span>
+      </div>
     </div>
   </div>
 </header>
@@ -336,7 +354,8 @@
       <div class="js-text">
         <span class="js-step-tag"><span class="step-index">2</span> Validação</span>
         <h3>Seu produto já nasce pronto para o sucesso</h3>
-        <p>E o melhor: seu produto já nasce pronto para o sucesso. Através do TestaApp, ele passa por uma validação rigorosa antes de ir ao ar, com testadores reais em todo o Brasil e inúmeros modelos diferentes de dispositivos — garantindo zero falhas e máxima eficiência.</p>
+        <p>Através do TestaApp, ele passa por uma validação rigorosa antes de ir ao ar, com testadores reais em todo o Brasil e inúmeros modelos diferentes de dispositivos — garantindo zero falhas e máxima eficiência.</p>
+        <p>Já tem um app pronto e não consegue testadores? O TestaApp pode te ajudar. Funciona como uma loja de testadores reais: você oferece um valor pelo teste e cada testador só recebe ao final — a partir de R$ 3,00 por teste.</p>
         <a class="js-link" href="https://testaapp.live" target="_blank" rel="noopener">Conhecer o TestaApp &rarr;</a>
       </div>
     </div>
@@ -354,9 +373,12 @@
       <span class="kicker">As marcas do grupo</span>
       <h2>Cada braço, uma especialidade. Juntos, um ecossistema completo.</h2>
     </div>
+    <div class="pyramid-visual">
+      <img src="assets/photo/piramide.jpeg" alt="Estrutura em camadas do Grupo Diggo: TestaApp no topo como solução final, ZenForge como hub de criação, Grupo Diggo como base operacional">
+    </div>
     <div class="brand-cards">
       <div class="brand-card zenforge">
-        <img class="logo" src="assets/logo/zenforge-lockup.png" alt="ZenForge">
+        <span class="logo-chip"><img class="logo" src="assets/logo/zenforge-lockup.png" alt="ZenForge"></span>
         <p>Criação de sites e aplicativos com Inteligência Artificial. Da ideia ao produto funcionando, em dias ou semanas.</p>
         <a class="go" href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">zenforge.grupodiggo.com.br &rarr;</a>
       </div>
@@ -400,6 +422,11 @@
           <h4>Contato</h4>
           <a href="https://wa.me/5573988398108" target="_blank" rel="noopener">WhatsApp</a>
           <a href="mailto:skatista.mano.diggo@gmail.com">E-mail</a>
+        </div>
+        <div class="footer-col">
+          <h4>Redes sociais</h4>
+          <a href="https://www.youtube.com/@GrupoDIGGO" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/testaapp.live" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
     </div>
