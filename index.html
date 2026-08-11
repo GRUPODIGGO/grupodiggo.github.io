@@ -47,7 +47,7 @@
     line-height:1.6;
     overflow-x:hidden;
   }
-  img{max-width:100%; display:block;}
+  img{max-width:100%; height:auto; display:block;}
   a{color:inherit; text-decoration:none;}
   .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
 
@@ -118,6 +118,8 @@
   .hero .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; position:relative;}
   @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr;} }
 
+  .hero-text{position:relative; z-index:2;}
+
   .hero .eyebrow{
     display:inline-block; font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
     color:var(--gold); border:1px solid rgba(232,169,61,0.4); padding:6px 14px; border-radius:999px; margin-bottom:22px;
@@ -135,8 +137,13 @@
   .btn-ghost{background:transparent; color:var(--cream); border:1.5px solid rgba(251,243,234,0.35);}
   .btn-ghost:hover{border-color:var(--cream);}
 
-  .hero-photo{position:relative;}
-  .hero-photo img{border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.08); display:block;}
+  .hero-photo{position:relative; z-index:1; margin-left:-110px;}
+  .hero-photo img{
+    border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.08); display:block;
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, #000 38%);
+    mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, #000 38%);
+  }
+  @media (max-width:900px){ .hero-photo{margin-left:0;} .hero-photo img{-webkit-mask-image:none; mask-image:none;} }
   .hero-photo .founder-caption{
     position:absolute; left:0; right:0; bottom:0; border-radius:0 0 16px 16px;
     background:linear-gradient(0deg, rgba(10,6,12,0.92) 0%, rgba(10,6,12,0.75) 55%, rgba(10,6,12,0) 100%);
@@ -223,7 +230,7 @@
     max-width:600px; margin:0 auto 72px; border-radius:16px; overflow:hidden;
     box-shadow:0 30px 70px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1);
   }
-  .video-block video{width:100%; display:block; background:#000;}
+  .video-block video{width:100%; height:auto; display:block; background:#000;}
 
   .journey-close{
     max-width:680px; margin:0 auto; text-align:center; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);
@@ -247,7 +254,7 @@
   .brand-card .logo-chip{
     display:inline-block; background:var(--plum-2); border-radius:10px; padding:14px 20px; margin-bottom:22px;
   }
-  .brand-card .logo-chip img.logo{height:52px; margin-bottom:0;}
+  .brand-card .logo-chip img.logo{height:52px; width:auto; margin-bottom:0;}
   .brand-card p{color:#5b4f56; margin-bottom:22px;}
   .brand-card .go{
     font-weight:800; font-size:0.92rem; display:inline-flex; align-items:center; gap:6px;
@@ -267,7 +274,7 @@
   /* FOOTER */
   footer{background:var(--plum); color:rgba(251,243,234,0.7); padding:56px 0 28px;}
   .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; margin-bottom:40px;}
-  .footer-brand img{height:32px; margin-bottom:14px;}
+  .footer-brand img{height:32px; width:auto; margin-bottom:14px;}
   .footer-brand p{max-width:280px; font-size:0.9rem;}
   .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
   .footer-col h4{color:var(--cream); font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:16px;}
@@ -376,7 +383,7 @@
 
     <div class="journey-step">
       <div class="js-media">
-        <img src="assets/logo/zenforge-lockup.webp" width="1536" height="1024" loading="lazy" alt="ZenForge — braço de criação de sites e apps do Grupo Diggo">
+        <img src="assets/logo/zenforge-lockup.webp" width="941" height="629" loading="lazy" alt="ZenForge — braço de criação de sites e apps do Grupo Diggo">
       </div>
       <div class="js-text">
         <span class="js-step-tag"><span class="step-index">1</span> Criação</span>
@@ -423,7 +430,7 @@
     </div>
     <div class="brand-cards">
       <div class="brand-card zenforge">
-        <span class="logo-chip"><img class="logo" src="assets/logo/zenforge-lockup.webp" width="1536" height="1024" loading="lazy" alt="ZenForge"></span>
+        <span class="logo-chip"><img class="logo" src="assets/logo/zenforge-lockup.webp" width="941" height="629" loading="lazy" alt="ZenForge"></span>
         <p>Criação de sites e aplicativos com Inteligência Artificial. Da ideia ao produto funcionando, em dias ou semanas.</p>
         <a class="go" href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">zenforge.grupodiggo.com.br &rarr;</a>
       </div>
