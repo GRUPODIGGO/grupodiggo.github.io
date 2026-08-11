@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# Grupo Diggo quer visibilidade em buscadores tradicionais e em respostas de IA.
+# Bots de busca/recuperação de IA liberados explicitamente:
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://grupodiggo.com.br/sitemap.xml

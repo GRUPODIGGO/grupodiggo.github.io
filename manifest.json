@@ -1,0 +1,21 @@
+{
+  "name": "Grupo Diggo",
+  "short_name": "Grupo Diggo",
+  "description": "Grupo Diggo: criação com a ZenForge, validação com o TestaApp e lançamento — tudo em uma única empresa, sem terceirização.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1E1420",
+  "theme_color": "#1E1420",
+  "icons": [
+    {
+      "src": "assets/icon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

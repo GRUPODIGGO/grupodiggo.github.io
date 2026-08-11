@@ -1,0 +1,26 @@
+# Grupo Diggo
+
+> A solução completa pro negócio digital de alguém: criação, validação e
+> lançamento de sites e aplicativos, tudo dentro de uma única empresa, sem
+> terceirização.
+
+Grupo Diggo reúne três especialidades sob um mesmo time: criação de sites e
+apps com Inteligência Artificial (ZenForge), validação com testadores reais
+antes do lançamento (TestaApp), e lançamento no mercado com marketing.
+
+## Páginas principais
+
+- [Grupo Diggo](https://grupodiggo.com.br/): página institucional do grupo,
+  com visão geral das três marcas, a jornada completa (criação → validação →
+  lançamento) e como entrar em contato.
+- [ZenForge](https://zenforge.grupodiggo.com.br/): braço de criação de sites
+  e aplicativos com Inteligência Artificial, entregues em dias ou semanas.
+- [TestaApp](https://testaapp.live/): plataforma que conecta desenvolvedores
+  que precisam de testadores reais (exigência de Teste Fechado da Google
+  Play) com pessoas que testam apps e recebem pagamento via Pix.
+
+## Contato
+
+- WhatsApp: https://wa.me/5573988398108
+- Instagram: https://www.instagram.com/testaapp.live
+- YouTube: https://www.youtube.com/@GrupoDIGGO
