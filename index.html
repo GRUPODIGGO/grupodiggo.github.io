@@ -1,0 +1,421 @@
+<title>Grupo Diggo — Da ideia ao mercado, sem terceirizar nada</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Grupo Diggo: a solução completa pro seu negócio digital. Criação com a ZenForge, validação com o TestaApp, lançamento com segurança de uma única empresa.">
+<style>
+  :root{
+    --plum:#1E1420;
+    --plum-2:#2A1D2E;
+    --stone:#F3ECE4;
+    --cream:#FBF3EA;
+    --ember:#E15A2A;
+    --gold:#E8A93D;
+    --diggo-blue:#2F6FED;
+    --diggo-purple:#8A3FFC;
+    --diggo-pink:#D6409F;
+    --ink:#1E1420;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--stone);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  h1,h2,h3{font-family:Arial, "Segoe UI", sans-serif; font-weight:900; letter-spacing:-0.01em;}
+
+  .diggo-gradient{
+    background:linear-gradient(90deg, var(--diggo-blue), var(--diggo-purple), var(--diggo-pink));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(30,20,32,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:12px 24px;}
+  nav .brand{display:flex; align-items:center; gap:10px;}
+  nav .brand img{height:34px; width:auto;}
+  nav ul{display:flex; gap:28px; list-style:none;}
+  nav ul a{color:var(--cream); font-size:0.95rem; font-weight:600; opacity:0.85; transition:opacity .2s;}
+  nav ul a:hover{opacity:1;}
+  nav .cta-btn{
+    background:var(--ember); color:var(--cream); padding:10px 20px; border-radius:8px;
+    font-weight:700; font-size:0.9rem; white-space:nowrap;
+  }
+  nav .menu-toggle{display:none; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer;}
+
+  @media (max-width:860px){
+    nav ul{
+      position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0;
+      background:var(--plum); padding:12px 24px 20px; border-bottom:1px solid rgba(255,255,255,0.08);
+      display:none;
+    }
+    nav ul.open{display:flex;}
+    nav ul a{padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.06); opacity:1;}
+    nav .menu-toggle{display:block;}
+    nav .cta-btn{display:none;}
+  }
+
+  /* HERO */
+  .hero{
+    background:radial-gradient(circle at 20% 20%, #2A1D2E 0%, var(--plum) 55%);
+    color:var(--cream);
+    padding:72px 0 88px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(120deg, rgba(47,111,237,0.18), rgba(138,63,252,0.14), rgba(214,64,159,0.10));
+    pointer-events:none;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; position:relative;}
+  @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr;} }
+
+  .hero .eyebrow{
+    display:inline-block; font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold); border:1px solid rgba(232,169,61,0.4); padding:6px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(2.1rem, 4vw, 3.1rem); line-height:1.12; margin-bottom:20px;}
+  .hero p.lead{font-size:1.1rem; color:rgba(251,243,234,0.82); max-width:520px; margin-bottom:32px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:15px 28px; border-radius:9px;
+    font-weight:800; font-size:1rem; cursor:pointer; border:none; transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--ember); color:var(--cream); box-shadow:0 8px 24px rgba(225,90,42,0.35);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(225,90,42,0.45);}
+  .btn-ghost{background:transparent; color:var(--cream); border:1.5px solid rgba(251,243,234,0.35);}
+  .btn-ghost:hover{border-color:var(--cream);}
+
+  .hero-photo{position:relative;}
+  .hero-photo img{border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.08);}
+  .hero-photo .badge{
+    position:absolute; bottom:-18px; left:-18px; background:var(--cream); color:var(--plum);
+    padding:14px 18px; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,0.3);
+    font-size:0.85rem; font-weight:700; display:flex; align-items:center; gap:10px;
+  }
+  .hero-photo .badge span.dot{width:9px; height:9px; border-radius:50%; background:#2ecc71; display:inline-block; box-shadow:0 0 0 4px rgba(46,204,113,0.25);}
+  @media (max-width:900px){ .hero-photo .badge{position:static; margin-top:16px; display:inline-flex;} }
+
+  /* SECTION generic */
+  section{padding:88px 0;}
+  .section-head{text-align:center; max-width:680px; margin:0 auto 56px;}
+  .section-head .kicker{
+    font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--ember); margin-bottom:14px; display:block;
+  }
+  .section-head h2{font-size:clamp(1.7rem, 3vw, 2.4rem); margin-bottom:16px;}
+  .section-head p{color:#5b4f56; font-size:1.05rem;}
+
+  /* SOBRE */
+  .about{background:var(--cream);}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:8px;}
+  @media (max-width:800px){ .pillars{grid-template-columns:1fr;} }
+  .pillar{
+    background:var(--stone); border-radius:16px; padding:32px 26px; border:1px solid rgba(30,20,32,0.06);
+  }
+  .pillar .num{
+    width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-weight:900; color:#fff; margin-bottom:18px; font-size:1.05rem;
+  }
+  .pillar:nth-child(1) .num{background:var(--diggo-blue);}
+  .pillar:nth-child(2) .num{background:var(--diggo-purple);}
+  .pillar:nth-child(3) .num{background:var(--diggo-pink);}
+  .pillar h3{font-size:1.15rem; margin-bottom:10px;}
+  .pillar p{color:#5b4f56; font-size:0.96rem;}
+
+  /* JORNADA (pipeline) */
+  .journey{background:var(--plum); color:var(--cream); position:relative;}
+  .journey .section-head p{color:rgba(251,243,234,0.78);}
+  .journey .section-head .kicker{color:var(--gold);}
+
+  .quote-block{
+    max-width:780px; margin:0 auto 64px; text-align:center;
+    font-size:clamp(1.3rem, 2.6vw, 1.9rem); font-weight:800; line-height:1.35;
+    font-family:Arial, sans-serif;
+  }
+  .quote-block .accent{color:var(--ember);}
+
+  .journey-step{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:48px; align-items:center;
+    margin-bottom:72px;
+  }
+  .journey-step.reverse{grid-template-columns:1.15fr 0.85fr;}
+  .journey-step.reverse .js-media{order:2;}
+  .journey-step.reverse .js-text{order:1;}
+  @media (max-width:860px){
+    .journey-step, .journey-step.reverse{grid-template-columns:1fr;}
+    .journey-step.reverse .js-media, .journey-step.reverse .js-text{order:initial;}
+  }
+
+  .js-media{
+    background:var(--plum-2); border-radius:16px; padding:36px; border:1px solid rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .js-media img{max-height:110px; width:auto; margin:0 auto;}
+  .js-step-tag{
+    display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800;
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+  }
+  .js-step-tag .step-index{
+    width:26px; height:26px; border-radius:50%; background:var(--ember); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:0.8rem;
+  }
+  .journey-step h3{font-size:1.5rem; margin-bottom:14px;}
+  .journey-step p{color:rgba(251,243,234,0.8); margin-bottom:18px;}
+  .js-link{font-weight:700; color:var(--gold); display:inline-flex; align-items:center; gap:6px;}
+  .js-link:hover{text-decoration:underline;}
+
+  .video-block{
+    max-width:900px; margin:0 auto 72px; border-radius:16px; overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1);
+  }
+  .video-block video{width:100%; display:block; background:#000;}
+
+  .journey-close{
+    max-width:680px; margin:0 auto; text-align:center; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .journey-close p{font-size:1.15rem; color:rgba(251,243,234,0.88); margin-bottom:30px;}
+
+  /* MARCAS */
+  .brands{background:var(--stone);}
+  .brand-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+  @media (max-width:760px){ .brand-cards{grid-template-columns:1fr;} }
+  .brand-card{
+    background:var(--cream); border-radius:18px; padding:38px; border:1px solid rgba(30,20,32,0.07);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .brand-card:hover{transform:translateY(-4px); box-shadow:0 20px 40px rgba(30,20,32,0.1);}
+  .brand-card img.logo{height:44px; width:auto; margin-bottom:22px;}
+  .brand-card p{color:#5b4f56; margin-bottom:22px;}
+  .brand-card .go{
+    font-weight:800; font-size:0.92rem; display:inline-flex; align-items:center; gap:6px;
+  }
+  .brand-card.zenforge .go{color:var(--ember);}
+  .brand-card.testaapp .go{color:#1a9c4a;}
+
+  /* CONTACT / CTA */
+  .cta-section{
+    background:linear-gradient(120deg, var(--diggo-blue), var(--diggo-purple) 55%, var(--diggo-pink));
+    color:#fff; text-align:center; padding:88px 0;
+  }
+  .cta-section h2{font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:18px;}
+  .cta-section p{max-width:560px; margin:0 auto 34px; opacity:0.92; font-size:1.08rem;}
+  .cta-section .btn-primary{background:var(--plum); box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+
+  /* FOOTER */
+  footer{background:var(--plum); color:rgba(251,243,234,0.7); padding:56px 0 28px;}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; margin-bottom:40px;}
+  .footer-brand img{height:32px; margin-bottom:14px;}
+  .footer-brand p{max-width:280px; font-size:0.9rem;}
+  .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .footer-col h4{color:var(--cream); font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:16px;}
+  .footer-col a{display:block; font-size:0.92rem; margin-bottom:10px; opacity:0.85;}
+  .footer-col a:hover{opacity:1;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; font-size:0.82rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    width:58px; height:58px; border-radius:50%; background:#25D366;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,0.3);
+    transition:transform .2s;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+  .wa-float svg{width:30px; height:30px; fill:#fff;}
+</style>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="assets/logo/grupodiggo-lockup.png" alt="Grupo Diggo">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">&#9776;</button>
+    <ul id="navMenu">
+      <li><a href="#sobre">O Grupo</a></li>
+      <li><a href="#jornada">Ecossistema</a></li>
+      <li><a href="#marcas">Marcas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="cta-btn" href="https://wa.me/5573988398108?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Grupo%20Diggo." target="_blank" rel="noopener">Fale com a gente</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">Grupo Diggo</span>
+      <h1>A solução completa pro seu negócio digital, <span class="diggo-gradient">do zero ao mercado</span>.</h1>
+      <p class="lead">Da criação do app ou site à validação com testadores reais, até o lançamento com marketing — tudo dentro de uma única empresa, sem terceirização. Um único responsável, do começo ao fim, pelo seu sucesso.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5573988398108?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Grupo%20Diggo." target="_blank" rel="noopener">Solicitar uma Demonstração</a>
+        <a class="btn btn-ghost" href="#jornada">Ver como funciona</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/photo/founder-office.png" alt="Diogo B. Lima, fundador do Grupo Diggo, em seu escritório">
+      <div class="badge"><span class="dot"></span> Grupo Diggo — todas as marcas, uma só empresa</div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">O que é o Grupo Diggo</span>
+      <h2>Três especialidades. Uma única empresa. Um único compromisso com o seu resultado.</h2>
+      <p>Enquanto o mercado tradicional divide seu projeto entre fornecedores diferentes — cada um com seu prazo, seu preço e nenhuma responsabilidade pelo todo — o Grupo Diggo mantém cada etapa dentro de casa. Criação, teste e lançamento andam juntos, com um único time garantindo que tudo funcione de ponta a ponta.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">1</div>
+        <h3>Criação — ZenForge</h3>
+        <p>Sites e aplicativos construídos com Inteligência Artificial de ponta, entregues em dias ou semanas — não em meses.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">2</div>
+        <h3>Validação — TestaApp</h3>
+        <p>Testes fechados com pessoas reais, em dezenas de modelos de dispositivo diferentes, antes de qualquer coisa ir ao ar.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">3</div>
+        <h3>Lançamento — Grupo Diggo</h3>
+        <p>Lançamento completo no mercado com marketing e a estrutura do grupo por trás, garantindo segurança pra crescer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journey" id="jornada">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Como funciona</span>
+      <h2>Da ideia ao mercado, sem parar em nenhuma etapa</h2>
+    </div>
+
+    <div class="quote-block">
+      "O mercado tradicional leva meses — mas quem espera <span class="accent">perde clientes</span>. Sua ideia não pode esperar. Ela precisa de <span class="accent">impacto imediato</span>."
+    </div>
+
+    <div class="journey-step">
+      <div class="js-media">
+        <img src="assets/logo/zenforge-lockup.png" alt="ZenForge — braço de criação de sites e apps do Grupo Diggo">
+      </div>
+      <div class="js-text">
+        <span class="js-step-tag"><span class="step-index">1</span> Criação</span>
+        <h3>Forjamos sua solução digital com IA de ponta</h3>
+        <p>Na ZenForge, forjamos soluções digitais com Inteligência Artificial de ponta. Entregamos seu aplicativo ou site em dias ou poucas semanas, por uma fração do custo tradicional.</p>
+        <a class="js-link" href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">Conhecer a ZenForge &rarr;</a>
+      </div>
+    </div>
+
+    <div class="video-block">
+      <video controls preload="metadata" poster="assets/photo/founder-office.png">
+        <source src="assets/video/grupodiggo-reveal.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="journey-step reverse">
+      <div class="js-media">
+        <img src="assets/photo/testaapp-feature.jpeg" alt="TestaApp — testes reais antes do lançamento" style="border-radius:10px; max-height:280px; object-fit:cover;">
+      </div>
+      <div class="js-text">
+        <span class="js-step-tag"><span class="step-index">2</span> Validação</span>
+        <h3>Seu produto já nasce pronto para o sucesso</h3>
+        <p>E o melhor: seu produto já nasce pronto para o sucesso. Através do TestaApp, ele passa por uma validação rigorosa antes de ir ao ar, com testadores reais em todo o Brasil e inúmeros modelos diferentes de dispositivos — garantindo zero falhas e máxima eficiência.</p>
+        <a class="js-link" href="https://testaapp.live" target="_blank" rel="noopener">Conhecer o TestaApp &rarr;</a>
+      </div>
+    </div>
+
+    <div class="journey-close">
+      <p>Com a estrutura do Grupo Diggo, trazemos a segurança que você precisa para crescer. Vamos tirar sua ideia do papel hoje mesmo?</p>
+      <a class="btn btn-primary" href="https://wa.me/5573988398108?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Grupo%20Diggo." target="_blank" rel="noopener">Solicitar uma Demonstração</a>
+    </div>
+  </div>
+</section>
+
+<section class="brands" id="marcas">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">As marcas do grupo</span>
+      <h2>Cada braço, uma especialidade. Juntos, um ecossistema completo.</h2>
+    </div>
+    <div class="brand-cards">
+      <div class="brand-card zenforge">
+        <img class="logo" src="assets/logo/zenforge-lockup.png" alt="ZenForge">
+        <p>Criação de sites e aplicativos com Inteligência Artificial. Da ideia ao produto funcionando, em dias ou semanas.</p>
+        <a class="go" href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">zenforge.grupodiggo.com.br &rarr;</a>
+      </div>
+      <div class="brand-card testaapp">
+        <img class="logo" src="assets/logo/testaapp-wordmark.png" alt="TestaApp">
+        <p>Plataforma de testes reais para apps antes do lançamento na loja, com testadores de todo o Brasil.</p>
+        <a class="go" href="https://testaapp.live" target="_blank" rel="noopener">testaapp.live &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contato">
+  <div class="wrap">
+    <h2>Vamos tirar sua ideia do papel hoje mesmo?</h2>
+    <p>Fale agora com o Grupo Diggo pelo WhatsApp e entenda como criar, validar e lançar seu produto sem depender de vários fornecedores diferentes.</p>
+    <a class="btn btn-primary" href="https://wa.me/5573988398108?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Grupo%20Diggo." target="_blank" rel="noopener">Solicitar uma Demonstração</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo/grupodiggo-lockup.png" alt="Grupo Diggo">
+        <p>A solução completa pro seu negócio digital: criação, validação e lançamento, dentro de uma única empresa.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Marcas</h4>
+          <a href="https://zenforge.grupodiggo.com.br" target="_blank" rel="noopener">ZenForge</a>
+          <a href="https://testaapp.live" target="_blank" rel="noopener">TestaApp</a>
+        </div>
+        <div class="footer-col">
+          <h4>Grupo Diggo</h4>
+          <a href="#sobre">O Grupo</a>
+          <a href="#jornada">Como funciona</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <a href="https://wa.me/5573988398108" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:skatista.mano.diggo@gmail.com">E-mail</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Grupo Diggo. Todos os direitos reservados.</span>
+      <span>grupodiggo.com.br</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5573988398108?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Grupo%20Diggo." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.76.46 3.48 1.34 5L2 22l5.15-1.35c1.46.8 3.1 1.22 4.89 1.22h.01c5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18.15h-.01c-1.59 0-3.15-.43-4.5-1.24l-.32-.19-3.32.87.89-3.24-.21-.33a8.11 8.11 0 0 1-1.24-4.32c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.67 8.16-8.16 8.16zm4.47-6.11c-.24-.12-1.44-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14 0-.31-.02-.47-.02-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.2 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<script>
+  document.getElementById('menuToggle').addEventListener('click', function(){
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+</script>
