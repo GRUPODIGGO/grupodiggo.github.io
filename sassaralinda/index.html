@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Sassara Linda</title>
+<meta name="description" content="A super-heroína que imita os movimentos e a voz da criança. Jogo infantil gratuito, sem anúncios e sem cadastro.">
+<link rel="canonical" href="https://grupodiggo.com.br/sassaralinda/">
+<meta property="og:title" content="Sassara Linda"><meta property="og:description" content="Ela imita os movimentos e a voz da criança. Vem brincar!"><meta property="og:type" content="website"><meta property="og:url" content="https://grupodiggo.com.br/sassaralinda/"><meta property="og:image" content="https://grupodiggo.com.br/sassaralinda/banner.jpg">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="theme-color" content="#5b2a86">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Baloo 2";src:url(fonte/baloo-2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#5b2a86;color:#43204f;font:500 16px/1.2 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden}
+main{height:100%;width:min(100%,245vh);margin:auto;position:relative;display:grid;grid-template-rows:minmax(0,68fr) minmax(0,32fr);background:#fff}
+#stage{position:relative;background:#76cbf8;overflow:hidden}
+#stage p{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-weight:800;font-size:22px}
+.ok #stage p{display:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true] .off{display:none}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;background:none}
+button:focus-visible{outline:3px solid #43204f;outline-offset:-3px}
+.rd{width:clamp(44px,12.500vw,54px);height:clamp(44px,12.500vw,54px);border-radius:50%;background:#ffffffe0;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 5px #43204f4d}
+.rd svg{width:56%}.rd img{display:block;width:100%;height:100%}
+.lv[aria-pressed=true]{background:#e6297f}.lv[aria-pressed=true] svg *{stroke:#fff}
+.tl,.tr{position:absolute;top:10px;display:grid;gap:8px}
+.tl{left:8px}.tr{right:8px;justify-items:end}.tr>div{display:flex;gap:7px}
+#wrd{flex-direction:column}
+#wx{border:3px solid #fff;background:#fff}#wrd button{border:3px solid #ffd23f;background:#fff}#wrd img{object-fit:contain;padding:3px}
+#cam:has(video:not([hidden])){width:96px;height:72px;border-radius:16px;border:3px solid #e6297f;background:#43204f}
+#cam:has(video:not([hidden])) svg{display:none}
+#see{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}#see[hidden]{display:none}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wp,#wn{position:absolute;bottom:14px;width:38px;height:38px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;opacity:.72}
+/* desenho pequeno, área de toque maior */
+#wp::after,#wn::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+#wp{left:14px}#wn{right:14px}#wp svg,#wn svg{width:20px}#wp:active,#wn:active{background:#ffffff99;opacity:1}
+#pw{border:3px solid #ffd23f;background:#fff}#pw img{object-fit:contain;padding:2px}#pw:active{transform:scale(1.1)}
+dialog{border:0;border-radius:22px;padding:20px;width:min(340px,88vw);color:#43204f;background:#fff}
+dialog::backdrop{background:#43204f99}
+dialog b{font-size:22px;font-weight:800;display:block;margin-bottom:6px}dialog p{margin:0 0 14px;font-size:16px;line-height:1.35}
+dialog div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+dialog button{min-height:48px;border-radius:14px;background:#f3e3f0;font-weight:700}dialog #ok{background:#e6297f;color:#fff}
+.panel{display:grid;grid-template-rows:repeat(3,minmax(0,1fr)) 42px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,10.500%,64px);background:var(--c)}
+.r:nth-child(1){--c:#ffc6de;--d:#e6297f}.r:nth-child(2){--c:#ffe28a;--d:#ef7d12}.r:nth-child(3){--c:#b5ecf6;--d:#0c87a4}
+.c{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.c::-webkit-scrollbar{display:none}
+.c>div{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:3px 0 3px 5px;scroll-snap-align:start}
+.c button{background:#ffffffb8;border-radius:14px;border:3px solid transparent;overflow:hidden;min-height:0}#girls img{object-fit:cover}
+.c button[aria-pressed=true]{background:#fff;border-color:var(--d)}
+.c img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.a{margin:3px 5px;border-radius:14px;background:var(--d);display:grid;place-items:center}
+.a svg{width:58%;max-width:34px;transition:transform .2s}.a.bk svg{transform:rotate(180deg)}
+.tip{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;background:#e6297f;color:#fff;height:42px;overflow:hidden}
+#tb{height:42px;padding:1px 2px;display:flex;flex-direction:column;justify-content:center;text-align:center;line-height:1.08;overflow:hidden;text-wrap:balance}
+#tb b{font-weight:800;font-size:1em}#tb span{font-size:.84em}
+.tip button{display:grid;place-items:center}.tip svg{width:20px}
+@media(max-height:720px){main{grid-template-rows:minmax(0,66fr) minmax(0,34fr)}}
+/* celular deitado e PC: o cenário ocupa a tela toda e os botões viram colunas finas nas laterais */
+@media(min-aspect-ratio:4/5){
+ main{display:block;--b:clamp(50px,11vh,82px);--s:8px;--r:clamp(44px,9.500vh,62px)}
+ #stage{position:absolute;inset:0}.panel{display:contents}
+ .r{position:absolute;top:var(--s);bottom:var(--s);width:calc(var(--b) + 8px);border-radius:18px;grid-template:minmax(0,1fr) auto/minmax(0,1fr);background:color-mix(in srgb,var(--c) 72%,transparent);overflow:hidden}
+ .r:nth-child(1){left:var(--s)}.r:nth-child(2){left:calc(var(--b) + 13px + var(--s))}.r:nth-child(3){right:var(--s)}
+ .c{flex-direction:column;overflow:hidden auto;scroll-snap-type:y mandatory;gap:5px;padding:4px 4px 0;scroll-padding:4px}
+ .c>div{display:contents}.c button{flex:0 0 calc(var(--b) * .92);scroll-snap-align:start}
+ .a{margin:4px;height:clamp(26px,5vh,38px);border-radius:12px}.a svg{width:20px;transform:rotate(90deg)}.a.bk svg{transform:rotate(-90deg)}
+ .rd{width:var(--r);height:var(--r)}
+ .tl{left:calc(2 * var(--b) + 28px + var(--s))}.tr{right:calc(var(--b) + 18px + var(--s))}
+ #wp{left:calc(2 * var(--b) + 28px + var(--s))}#wn{right:calc(var(--b) + 18px + var(--s))}
+ .tip{position:absolute;top:var(--s);left:50%;transform:translateX(-50%);width:min(max(400px,34vw),calc(100% - 4 * var(--b) - 2 * var(--r) - 88px));height:clamp(40px,6.4vh,56px);border-radius:28px;background:#e6297fe8}#tb{height:100%}
+}
+/* celular deitado: com a câmera ligada, o vídeo desce para não encostar na faixa */
+@media(min-aspect-ratio:4/5) and (max-height:480px){#cam:has(video:not([hidden])){margin-top:44px}.tip{grid-template-columns:36px minmax(0,1fr) 36px}}
+/* abertura */
+#capa{cursor:pointer;position:absolute;inset:0;z-index:5;display:none;grid-template-rows:auto 1fr auto;justify-items:center;padding:clamp(12px,3.500vh,34px) 16px clamp(18px,6vh,60px);background:linear-gradient(#5b2a8659,#5b2a8600 34%,#5b2a8600 55%,#5b2a86b3)}
+.capa #capa{display:grid}.capa .tl,.capa .tr,.capa #wp,.capa #wn,.capa .tip{visibility:hidden}
+#capa h1{margin:0;font-weight:800;font-size:clamp(36px,min(11vw,13vh),84px);line-height:1;color:#fff;-webkit-text-stroke:.16em #e6297f;paint-order:stroke fill;text-shadow:0 .07em 0 #43204f66;text-align:center}
+#go{grid-row:3;display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 34px 8px 24px;border-radius:40px;background:#e6297f;color:#fff;font-weight:800;font-size:30px;border:4px solid #fff;box-shadow:0 6px 0 #43204f73;animation:pulsa 1.4s ease-in-out infinite}
+#go svg{width:34px}#go:disabled{opacity:.75}#go:active{transform:translateY(4px)}
+#pri{position:absolute;right:6px;bottom:2px;padding:14px 12px;color:#fff;font-size:15px;text-shadow:0 1px 3px #43204f}
+#pula{position:absolute;z-index:4;display:none;left:50%;bottom:14px;translate:-50%;min-height:44px;padding:0 20px;border-radius:22px;background:#ffffffc7;font-weight:700;font-size:16px}.intro #pula{display:block}
+#vidro{position:absolute;inset:0;z-index:3;display:none}.vidro #vidro{display:block}
+.anel{position:absolute;z-index:3;pointer-events:none;border:5px solid #ffd23f;box-shadow:0 0 0 3px #fff,0 0 22px 6px #ffd23fb3;animation:brilha .9s ease-in-out infinite}.anel[hidden]{display:none}
+.anel svg{position:absolute;width:46px;filter:drop-shadow(0 2px 3px #43204f80);animation:toca .9s ease-in-out infinite}
+@keyframes pulsa{50%{scale:1.05}}@keyframes brilha{50%{box-shadow:0 0 0 5px #fff,0 0 30px 12px #ffd23f}}@keyframes toca{50%{translate:0 9px}}
+@media(prefers-reduced-motion:reduce){#go,.anel,.anel svg{animation:none}.a svg{transition:none}}
+</style></head><body class="capa">
+<main>
+<div id="stage"><p>Preparando a Sassara…</p><canvas id="game" role="img" aria-label="Heroína animada. Arraste a cabeça ou os braços dela, ou toque nos bichinhos."></canvas>
+<div class="tl"><button id="cam" class="rd lv" aria-label="Câmera: ela imita os movimentos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#43204f" stroke-width="2.4" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 11l7-4v10l-7-4"/></svg><video id="see" playsinline muted hidden></video></button><button id="wx" class="rd"></button><button id="pw" class="rd" aria-label="Superpoderes"></button></div>
+<div class="tr"><div><button id="mic" class="rd lv" aria-label="Microfone: ela repete a voz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#43204f" stroke-width="2.4" stroke-linecap="round"><rect x="8.500" y="2.500" width="7" height="11.500" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><button id="snd" class="rd" aria-label="Música e sons" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="#43204f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.500V6L19 3.500V15"/><path d="M9 9.500L19 7"/><ellipse cx="6.300" cy="17.800" rx="2.900" ry="2.400" fill="#43204f"/><ellipse cx="16.300" cy="15.300" rx="2.900" ry="2.400" fill="#43204f"/><path class="off" d="M3 3L21 21" stroke="#e6297f" stroke-width="3"/></svg></button></div><div id="wrd" role="group" aria-label="Bichinhos"></div></div>
+<button id="wp" aria-label="Cenário anterior"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4L7 12L16 20" stroke="#43204f" stroke-width="8" opacity=".55"/><path d="M16 4L7 12L16 20" stroke="#fff" stroke-width="4.6"/></svg></button><button id="wn" aria-label="Próximo cenário"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L17 12L8 20" stroke="#43204f" stroke-width="8" opacity=".55"/><path d="M8 4L17 12L8 20" stroke="#fff" stroke-width="4.6"/></svg></button><div id="say" aria-live="polite"></div><button id="pula">Pular</button></div>
+<div class="panel">
+<div class="r"><div class="c" id="girls" role="group" aria-label="Personagens"></div><button class="a"><svg viewBox="0 0 24 24"><path d="M6 3L20 12L6 21Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></button></div>
+<div class="r"><div class="c" id="fits" role="group" aria-label="Roupas"></div><button class="a"><svg viewBox="0 0 24 24"><path d="M6 3L20 12L6 21Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></button></div>
+<div class="r"><div class="c" id="accs" role="group" aria-label="Acessórios"></div><button class="a"><svg viewBox="0 0 24 24"><path d="M6 3L20 12L6 21Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></button></div>
+<div class="tip"><button id="pv" aria-label="Movimento anterior"><svg viewBox="0 0 24 24"><path d="M16 4L7 12L16 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tb"><b id="tt"></b><span id="td"></span></div><button id="nx" aria-label="Próximo movimento"><svg viewBox="0 0 24 24"><path d="M8 4L17 12L8 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div><div id="vidro"></div>
+<div id="capa"><h1>Sassara Linda</h1><button id="go"><svg viewBox="0 0 24 24"><path d="M6 3L20 12L6 21Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Brincar</button><a id="pri" href="privacidade/" onclick="event.stopPropagation()">Privacidade</a></div></main>
+<dialog id="ask"><b id="at"></b><p id="ad"></p><div><button id="no">Agora não</button><button id="ok">Ligar</button></div></dialog>
+<script src="base.js"></script><script src="girls.js"></script><script src="wear.js"></script><script src="world.js"></script><script src="worlds.js"></script><script src="pets.js"></script><script src="more.js"></script><script src="bichos.js"></script><script src="places.js"></script><script src="props.js"></script><script src="rig.js"></script><script src="voice.js"></script><script src="music.js"></script><script src="clima.js"></script><script src="respostas.js"></script><script src="sense.js"></script><script src="intro.js"></script><script src="game.js"></script>
+</body></html>
